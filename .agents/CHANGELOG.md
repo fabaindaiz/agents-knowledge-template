@@ -9,6 +9,90 @@ version it holds with `bundle.py changelog --since <its version>`.
 
 ## [Unreleased]
 
+## [0.0.40] - 2026-12-01
+
+**Run `install-skills`, then `proposals --prune`.** `decision-review`'s description and `plan`'s body changed.
+
+**A carrier too far behind stops.** The release's `README.md` declares `min_procedure` (0.0.32), the oldest
+version whose update procedure can read it; `bundle.py changelog --since` refuses below it, and the carrier
+waits to be reached from the home. `incoming/` stays data.
+
+**Two skills failed the trigger eval and ship anyway, by the owner's decision.** On the owner's turns
+`lanes` fired on none of sixteen and `plan` on three, against 0.8; `brief` and `edit-docs` are unmeasured
+(invalid runs). Misfire was 0.0: sessions act without invoking. The cause is open, and no description is
+reworded until it is named. The cost pilot did not run. **Name a process to get it.**
+
+**The reviewer no longer reads the index.** It reaches its cards with `bundle.py lookup`: at most three rows,
+each with its path and when it does **not** apply, plus topic documents. **The router declines** when the
+best row shares too few distinct terms with the request; then the index is read whole.
+
+### Added
+
+- `method/topics/implementation.md`, the first step-organising topic document.
+
+### Changed
+
+- `lookup` prints paths relative to `.agents/`; `verify` checks the reviewer names the router, says what to
+  do when it declines, and reads no index.
+- `plan` takes a turn that asks for a plan, running the `decision-review` round as its step 0.
+- The harvest commits only what it wrote; its frontier does not move over learnings only reported; a release
+  red on arrival is recorded, not repaired.
+- `bundle.py close` counts delegates against `[delegates] at_once` in `carrier.toml`.
+- A decision taken because it was reversible ends its Why with `reverse: <what undoing it takes>`.
+- Two checks a mention satisfied now look for the thing; `gather` counts proposals already received.
+
+### Fixed
+
+- `verify --release` ignores the `__pycache__` beside the shipped tool.
+
+## [0.0.39] - 2026-11-30
+
+**What a carrier runs at this update: `install-skills`, then `proposals --prune`.** Three skills are new,
+one is gone, and two changed, so the install matters more than usual.
+
+**A coding session reads about a third less before its task.** The session loop and the working
+invocation were cut from about 10.1k to about 6.9k estimated tokens, and **nothing was deleted to get
+there**: a shortened block keeps its full text in the originals beside the short form the release ships,
+and every normative word, number, code span, link or record id the short form drops is accounted for in a
+ledger, or the build fails. What left the read did not vanish — it moved to the principle that owns it,
+or to a **topic document**.
+
+**Topic documents are the new place for knowledge a session needs only sometimes.** `method/topics/`
+holds a mechanism, its recipes and the cards that carry it, read at the moment of use and loaded by
+nothing by default. Two ship: one on verdicts that depend on where they were produced, one on
+documentation that stays true after the code moves. A skill names the ones it loads in its frontmatter,
+and `verify` now holds all four rules — the document exists, its cards exist, nothing is unreachable, and
+**no topic document may appear in any session's `Reads:` list**, which is how the promise would quietly
+break.
+
+**Three new skills.** `plan` prices each task, measures the plan against what earlier plans actually took,
+declares the gates that stop an unattended run, and proposes the split. `lanes` proposes that split by
+disjoint file sets and writes the declaration the close checks. `brief` is the gate where work leaves the
+session, with one question in front of three exits — to another agent, to another session or machine, or
+out — composing all three from the session's own live state instead of from memory. **`ship` is removed**:
+it was `brief`'s third exit under another name, and two skills competed for one gate.
+
+**`edit-docs` covers documentation in any direction** — writing a system's own, refreshing one the code
+has outrun, and the editing levels — instead of excluding new documentation by name.
+
+**The tools a carrier gains.** `bundle.py now` keeps a session's live state in a file a compaction cannot
+lose; `lanes check` compares what each part of a plan wrote against what it declared; `plan calibrate`
+reports the ratio of actual to estimate over a plan's finished rows and never writes an estimate back;
+`plan page` renders a plan's state; `brief` composes a hand-over; `compaction` counts how much of a
+compacted window a summary kept; `usage measure` reports the bundle's share of a real session and how
+often the knowledge is consulted, from local transcripts, printing nothing it read.
+
+**Every note now records the domains its occurrences came from** (`seen_in`), and the build fails on a
+note that records occurrences without it. The field does not ship, so the export is unchanged by it.
+
+### Changed
+
+- A plan written to `method/templates/plan.md` must declare its gates **before** the work starts; a gate
+  discovered by walking into it was not declared.
+- `decision-review` writes each answer as it arrives rather than at the end.
+- `close` runs `lanes check` among its deterministic checks.
+
+
 ## [0.0.38] - 2026-11-26
 
 **What a carrier runs at this update: `bundle.py proposals --prune`, nothing else.** Nothing a session follows
